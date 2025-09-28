@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "services": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "exec": {
+            "type": "string"
+          },
+          "maxRetries": {
+            "type": "number"
+          },
+          "compile": {
+            "type": "object",
+            "properties": {
+              "context": {
+                "type": "string"
+              },
+              "module": {
+                "type": "string"
+              },
+              "options": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "context",
+              "module"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "exec"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "services"
+  ],
+  "additionalProperties": false
+}

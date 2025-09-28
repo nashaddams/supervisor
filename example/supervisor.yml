@@ -1,0 +1,14 @@
+services:
+  argon:
+    exec: argon/argon
+    maxRetries: 3
+    compile:
+      context: argon
+      module: mod.ts
+  cobalt:
+    exec: cobalt/cobalt.sh
+  neon:
+    exec: neon/neon
+    compile:
+      context: neon
+      module: mod.ts

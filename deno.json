@@ -1,0 +1,41 @@
+{
+  "name": "@nashaddams/supervisor",
+  "version": "0.1.0",
+  "license": "MIT",
+  "exports": "./mod.ts",
+  "tasks": {
+    "lint": "deno lint && deno fmt --check && deno publish --dry-run --allow-dirty",
+    "compile": "deno compile -RE --allow-run -o dist/supervisor mod.ts",
+    "schema": "deno run -W=. src/schema.ts && deno fmt schema.json",
+    "doc": "deno doc --html mod.ts && deno doc --lint mod.ts",
+    "doc:report": {
+      "command": "deno run -RN jsr:@std/http/file-server docs",
+      "dependencies": ["doc"]
+    },
+    "sv:start": "deno run -RE --allow-run mod.ts -c example/supervisor.yml start",
+    "sv:stop": "deno run -RE --allow-run mod.ts -c example/supervisor.yml stop",
+    "sv:status": "deno run -RE --allow-run mod.ts -c example/supervisor.yml status",
+    "sv:compile": "deno run -RE --allow-run mod.ts -c example/supervisor.yml compile"
+  },
+  "imports": {
+    "@cliffy/command": "jsr:@cliffy/command@1.0.0-rc.8",
+    "@cliffy/table": "jsr:@cliffy/table@1.0.0-rc.8",
+    "@david/dax": "jsr:@david/dax@0.43.2",
+    "@std/cli/parse-args": "jsr:@std/cli@1.0.22/parse-args",
+    "@std/fmt/colors": "jsr:@std/fmt@1.0.8/colors",
+    "@std/path/dirname": "jsr:@std/path@1.1.2/dirname",
+    "@std/path/join": "jsr:@std/path@1.1.2/join",
+    "@std/yaml": "jsr:@std/yaml@1.0.9",
+    "@zod/zod/v4-mini": "jsr:@zod/zod@4.1.11/v4-mini"
+  },
+  "publish": {
+    "include": [
+      "mod.ts",
+      "src/**/*.ts",
+      "schema.json",
+      "LICENSE",
+      "README.md"
+    ]
+  },
+  "lock": false
+}
